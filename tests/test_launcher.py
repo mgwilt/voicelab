@@ -65,6 +65,7 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(args.runtime, "mlx")
         self.assertEqual(extra, ["--text", "Hello"])
         for model_name, runtime_name, executable in (
+            ("caramel", "mlx", "voicelab-caramel"),
             ("qwen-omni", "mlx", "voicelab-qwen-omni"),
             ("minicpm", "llama.cpp", "voicelab-minicpm"),
         ):

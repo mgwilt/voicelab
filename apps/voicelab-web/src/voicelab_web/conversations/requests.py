@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from voicelab_models.audio8.model import Request as Audio8Settings
 from voicelab_models.breeze.synthesis import SynthesisRequest as BreezeSettings
+from voicelab_models.caramel.model import Request as CaramelSettings
 from voicelab_models.drama.model import Request as DramaSettings
 from voicelab_models.kitten.model import Request as KittenSettings
 from voicelab_models.kokoro.model import Request as KokoroSettings
@@ -43,6 +44,18 @@ class BreezeConversation(Common):
     mode: Literal["cascade"] = "cascade"
     settings: BreezeSettings = Field(
         default_factory=lambda: BreezeSettings(text="Hello.")
+    )
+
+
+class CaramelCallSettings(CaramelSettings):
+    stream: bool = True
+
+
+class CaramelConversation(Common):
+    model: Literal["caramel"]
+    mode: Literal["cascade"] = "cascade"
+    settings: CaramelCallSettings = Field(
+        default_factory=lambda: CaramelCallSettings(text="Hello.")
     )
 
 
@@ -143,6 +156,7 @@ class NemotronConversation(Common):
 ConversationRequest = Annotated[
     SesameConversation
     | BreezeConversation
+    | CaramelConversation
     | PhononConversation
     | KokoroConversation
     | Audio8Conversation

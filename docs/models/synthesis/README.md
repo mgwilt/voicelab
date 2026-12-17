@@ -4,6 +4,7 @@ Read the guide for the model you need.
 
 - [Sesame](sesame.md): contextual speech and reference audio.
 - [Breeze](breeze.md): voice instructions and streaming output.
+- [Caramel 2](caramel.md): English voices, tones, streaming, and take selection.
 - [Drama 3](drama.md): expressive speech and speaker tags.
 - [Maya 2](maya.md): English and Indic speech.
 - [Audio8](audio8.md): compact multilingual speech.

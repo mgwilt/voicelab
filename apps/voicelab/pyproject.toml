@@ -11,6 +11,7 @@ conversations = ["pipecat-ai"]
 [project.scripts]
 voicelab = "voicelab.launch.cli:main"
 voicelab-breeze = "voicelab.models.breeze.cli:main"
+voicelab-caramel = "voicelab.models.caramel.cli:main"
 voicelab-sesame = "voicelab.models.sesame.cli:main"
 voicelab-nemotron = "voicelab.models.nemotron.cli:main"
 voicelab-phonon = "voicelab.models.phonon.cli:main"

@@ -17,6 +17,7 @@ Use these targets for focused work:
 make check-web
 make check-sesame
 make check-breeze
+make check-caramel
 ```
 
 ## Select evidence

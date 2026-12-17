@@ -35,6 +35,8 @@ Paths below are relative to `apps/voicelab-web`.
 Components receive typed data and callbacks. Shared components do not import model implementations.
 The application constructs runtimes from `voicelab_inference` and requests from `voicelab_models`.
 Synthesis uses `synthesize(request, emit) -> SynthesisMetrics`, with a distinct request type for each model.
+Runtimes that can stop before the first chunk can implement `synthesize_interruptible(request, emit, cancelled)`.
+Direct runs and calls pass the same cancellation check through the synthesis service.
 Keep duplex transport separate when its behavior differs.
 
 ## Validate boundaries

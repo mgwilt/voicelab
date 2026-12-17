@@ -9,6 +9,7 @@ ModelId = Literal[
     "nemotron",
     "sesame",
     "breeze",
+    "caramel",
     "phonon",
     "kokoro",
     "audio8",
@@ -70,6 +71,13 @@ class BreezeInfo(ModelInfo):
     kind: Literal["synthesis"] = "synthesis"
     output_sample_rate: Literal[24000] = 24000
     endpoint: Literal["/api/breeze/session"] = "/api/breeze/session"
+
+
+class CaramelInfo(ModelInfo):
+    id: Literal["caramel"] = "caramel"
+    kind: Literal["synthesis"] = "synthesis"
+    output_sample_rate: Literal[48000] = 48000
+    endpoint: Literal["/api/caramel/session"] = "/api/caramel/session"
 
 
 class PhononInfo(ModelInfo):
@@ -162,6 +170,7 @@ ModelInfoUnion = Annotated[
     NemotronInfo
     | SesameInfo
     | BreezeInfo
+    | CaramelInfo
     | PhononInfo
     | KokoroInfo
     | Audio8Info

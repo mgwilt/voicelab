@@ -2,6 +2,8 @@
 
 from voicelab_models.audio8.model import SAMPLE_RATE as Audio8MLXRate
 from voicelab_models.audio8.model import Request as Audio8MLXRequest
+from voicelab_models.caramel.model import SAMPLE_RATE as CaramelMLXRate
+from voicelab_models.caramel.model import Request as CaramelMLXRequest
 from voicelab_models.drama.model import SAMPLE_RATE as DramaMLXRate
 from voicelab_models.drama.model import Request as DramaMLXRequest
 from voicelab_models.kitten.model import SAMPLE_RATE as KittenTorchRate
@@ -22,6 +24,16 @@ from voicelab_web.schemas import ServerConfig
 
 
 def install(routes: SynthesisRoutes, config: ServerConfig) -> None:
+    def caramel() -> Synthesizer[CaramelMLXRequest]:
+        from voicelab_inference.caramel.mlx.runtime import CaramelMLX
+
+        return CaramelMLX()
+
+    routes.add(
+        "caramel",
+        SynthesisService(CaramelMLXRequest, caramel, sample_rate=CaramelMLXRate),
+    )
+
     def phonon() -> Synthesizer[PhononTorchRequest]:
         from voicelab_inference.phonon.torch.runtime import PhononTorch
 

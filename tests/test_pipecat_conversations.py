@@ -56,6 +56,7 @@ class RequestTests(unittest.TestCase):
                 (
                     "sesame",
                     "breeze",
+                    "caramel",
                     "phonon",
                     "kokoro",
                     "audio8",

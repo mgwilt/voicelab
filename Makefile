@@ -1,4 +1,4 @@
-.PHONY: sync check format check-web check-sesame check-breeze check-conversation
+.PHONY: sync check format check-web check-sesame check-breeze check-caramel check-conversation
 
 sync:
 	uv sync --all-packages --extra mlx --locked
@@ -11,6 +11,7 @@ check:
 	uv run --all-packages --extra mlx --locked python -m unittest discover -s tests -v
 	$(MAKE) check-sesame
 	$(MAKE) check-breeze
+	$(MAKE) check-caramel
 	$(MAKE) check-conversation
 
 check-web:
@@ -26,6 +27,9 @@ format:
 
 check-breeze:
 	uv run --all-packages --extra mlx --locked python -m unittest discover -s packages/voicelab-inference/tests/breeze -v
+
+check-caramel:
+	uv run --all-packages --extra mlx --locked python -m unittest discover -s packages/voicelab-inference/tests/caramel -v
 
 check-conversation:
 	uv run --all-packages --extra mlx --locked python -m unittest discover -s packages/voicelab-inference/tests/nemotron -v

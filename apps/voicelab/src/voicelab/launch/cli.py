@@ -50,6 +50,11 @@ def commands() -> tuple[ModelCommand, ...]:
             (RuntimeCommand("mlx", "voicelab-breeze"),),
         ),
         ModelCommand(
+            "caramel",
+            "Caramel 2 English speech",
+            (RuntimeCommand("mlx", "voicelab-caramel"),),
+        ),
+        ModelCommand(
             "phonon",
             "Speech synthesis",
             (RuntimeCommand("torch", "voicelab-phonon"),),

@@ -30,11 +30,7 @@ class SynthesisVoice[Request: BaseModel]:
             emit(Audio(pcm16(samples), self.service.sample_rate))
 
         with self.service.lock:
-            if self.service.runtime is None:
-                self.service.runtime = self.service.factory()
-            if cancelled():
-                raise InterruptedError("Speech interrupted")
-            return self.service.runtime.synthesize(request, deliver)
+            return self.service.synthesize_locked(request, deliver, cancelled)
 
     def close(self) -> None:
         self.service.unload()

@@ -110,9 +110,10 @@ Physical mobile browser testing remains separate from loopback transport and DOM
 
 ## Verified integration paths
 
-Real Apple Silicon runs exercised all 15 voice adapters with repeated input.
+Real Apple Silicon runs exercised all 16 voice adapters with repeated input.
 MiniCPM was exercised in both turn-based and duplex modes.
 Local WebRTC tests exercised the Whisper–Qwen–Kokoro cascade, Qwen Omni turns, and Nemotron duplex.
+The [Caramel 2 cascade](../models/synthesis/caramel.md) also passed a WebRTC interruption and reconnect test.
 They verified returned audio and cleanup. Turn-based tests also verified history after server playback drain.
 After the application extraction, WebRTC checks repeated the cascade, Qwen Omni, and Nemotron paths.
 Headless pipeline tests cover whole-response synthesis, sample rates, bounded history, interruption recovery, and cleanup before signaling.

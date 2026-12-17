@@ -58,7 +58,7 @@ test("synthesis preserves unknown completion and validates negotiated sample rat
 
 test("added catalog workflows reject swapped endpoints and sample rates", () => {
   const models: readonly (readonly [AddedSynthesisId, number])[] = [["phonon", 24000], ["kokoro", 24000], ["audio8", 44100], ["ming_tts", 44100],
-    ["drama", 44100], ["maya", 24000], ["omnivoice", 24000], ["kitten", 24000]];
+    ["caramel", 48000], ["drama", 44100], ["maya", 24000], ["omnivoice", 24000], ["kitten", 24000]];
   for (const [id, rate] of models) {
     const row = { id, kind: "synthesis", endpoint: `/api/${id}/session`, output_sample_rate: rate,
       label: String(id), description: "Speech", backend: "Local", available: true, reason: null };

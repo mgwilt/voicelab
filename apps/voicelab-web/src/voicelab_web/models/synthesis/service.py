@@ -20,6 +20,16 @@ class Synthesizer[Request: BaseModel](Protocol):
 
 
 @runtime_checkable
+class Interruptible[Request: BaseModel](Protocol):
+    def synthesize_interruptible(
+        self,
+        request: Request,
+        emit: Callable[[Audio], None],
+        cancelled: Callable[[], bool],
+    ) -> SynthesisMetrics: ...
+
+
+@runtime_checkable
 class Closable(Protocol):
     def close(self) -> None: ...
 
@@ -79,17 +89,32 @@ class SynthesisService[Request: BaseModel]:
             if isinstance(runtime, Closable):
                 runtime.close()
 
+    def synthesize_locked(
+        self,
+        request: Request,
+        emit: Callable[[Audio], None],
+        cancelled: Callable[[], bool],
+    ) -> SynthesisMetrics:
+        """Callers hold the service lock until the runtime releases its device work."""
+        if cancelled():
+            raise InterruptedError("Synthesis cancelled")
+        if self.runtime is None:
+            self.runtime = self.factory()
+        if cancelled():
+            raise InterruptedError("Synthesis cancelled")
+        if isinstance(self.runtime, Interruptible):
+            return self.runtime.synthesize_interruptible(request, emit, cancelled)
+        return self.runtime.synthesize(request, emit)
+
     def generate(self, request: Request, delivery: Delivery) -> None:
         if not self.lock.acquire(blocking=False):
             with suppress(InterruptedError):
                 delivery.publish(Failure("Another synthesis is in progress"))
             return
         try:
-            if self.runtime is None:
-                self.runtime = self.factory()
-            if delivery.cancelled.is_set():
-                return
-            result = self.runtime.synthesize(request, delivery.emit)
+            result = self.synthesize_locked(
+                request, delivery.emit, delivery.cancelled.is_set
+            )
             delivery.publish(result)
         except InterruptedError:
             pass
