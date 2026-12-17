@@ -1,4 +1,4 @@
-export type AddedSynthesisId = "phonon" | "kokoro" | "audio8" | "ming_tts" | "drama" | "maya" | "omnivoice" | "kitten";
+export type AddedSynthesisId = "caramel" | "phonon" | "kokoro" | "audio8" | "ming_tts" | "drama" | "maya" | "omnivoice" | "kitten";
 export type ModelId = "nemotron" | "sesame" | "breeze" | AddedSynthesisId | "personaplex" | "ming_audio" | "qwen_omni" | "minicpm";
 
 export type ConversationMode = "cascade" | "turn" | "duplex";
@@ -31,7 +31,7 @@ export interface BreezeModel extends ModelBase {
   readonly outputSampleRate: 24000;
 }
 interface SynthesisRates {
-  phonon: 24000; kokoro: 24000; audio8: 44100; ming_tts: 44100;
+  caramel: 48000; phonon: 24000; kokoro: 24000; audio8: 44100; ming_tts: 44100;
   drama: 44100; maya: 24000; omnivoice: 24000; kitten: 24000;
 }
 export type AddedSynthesisModel = {

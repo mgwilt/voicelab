@@ -3,7 +3,7 @@ name = "voicelab-inference"
 version = "0.1.0"
 requires-python = ">=3.14,<3.15"
 license = "Apache-2.0"
-license-files = ["src/voicelab_inference/sesame/torch/LICENSE", "src/voicelab_inference/sesame/torch/NOTICE", "src/voicelab_inference/breeze/mlx/LICENSE", "src/voicelab_inference/breeze/mlx/NOTICE", "src/voicelab_inference/kokoro/mlx/LICENSE", "src/voicelab_inference/kokoro/mlx/NOTICE", "src/voicelab_inference/ming_tts/mlx/LICENSE", "src/voicelab_inference/ming_tts/mlx/NOTICE", "src/voicelab_inference/ming_audio/mlx/LICENSE", "src/voicelab_inference/ming_audio/mlx/NOTICE", "src/voicelab_inference/personaplex/mlx/LICENSE", "src/voicelab_inference/personaplex/mlx/LICENSE-mlx-reference", "src/voicelab_inference/personaplex/mlx/NOTICE", "src/voicelab_inference/phonon/torch/LICENSE", "src/voicelab_inference/phonon/torch/NOTICE", "src/voicelab_inference/drama/mlx/LICENSE", "src/voicelab_inference/drama/mlx/NOTICE", "src/voicelab_inference/nemotron/mlx/LICENSE", "src/voicelab_inference/nemotron/mlx/LICENSE-nvidia", "src/voicelab_inference/nemotron/mlx/NOTICE", "src/voicelab_inference/qwen_omni/mlx/LICENSE-mlx-vlm", "src/voicelab_inference/qwen_omni/mlx/NOTICE", "src/voicelab_inference/minicpm/native/LICENSE", "src/voicelab_inference/minicpm/native/NOTICE"]
+license-files = ["src/voicelab_inference/caramel/mlx/LICENSE", "src/voicelab_inference/caramel/mlx/NOTICE", "src/voicelab_inference/sesame/torch/LICENSE", "src/voicelab_inference/sesame/torch/NOTICE", "src/voicelab_inference/breeze/mlx/LICENSE", "src/voicelab_inference/breeze/mlx/NOTICE", "src/voicelab_inference/kokoro/mlx/LICENSE", "src/voicelab_inference/kokoro/mlx/NOTICE", "src/voicelab_inference/ming_tts/mlx/LICENSE", "src/voicelab_inference/ming_tts/mlx/NOTICE", "src/voicelab_inference/ming_audio/mlx/LICENSE", "src/voicelab_inference/ming_audio/mlx/NOTICE", "src/voicelab_inference/personaplex/mlx/LICENSE", "src/voicelab_inference/personaplex/mlx/LICENSE-mlx-reference", "src/voicelab_inference/personaplex/mlx/NOTICE", "src/voicelab_inference/phonon/torch/LICENSE", "src/voicelab_inference/phonon/torch/NOTICE", "src/voicelab_inference/drama/mlx/LICENSE", "src/voicelab_inference/drama/mlx/NOTICE", "src/voicelab_inference/nemotron/mlx/LICENSE", "src/voicelab_inference/nemotron/mlx/LICENSE-nvidia", "src/voicelab_inference/nemotron/mlx/NOTICE", "src/voicelab_inference/qwen_omni/mlx/LICENSE-mlx-vlm", "src/voicelab_inference/qwen_omni/mlx/NOTICE", "src/voicelab_inference/minicpm/native/LICENSE", "src/voicelab_inference/minicpm/native/NOTICE"]
 dependencies = [
     "voicelab-core",
     "voicelab-models",
@@ -20,10 +20,12 @@ dependencies = [
     "torchaudio==2.11.1",
     "websockets==17.4",
     "huggingface-hub==2.4.0",
+    "tokenizers==0.23.3",
 ]
 
 [project.optional-dependencies]
 mlx = [
+    "mlx==0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "mlx-lm==0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "mlx-whisper==0.4.3; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "mlx-vlm==0.7.11; sys_platform == 'darwin' and platform_machine == 'arm64'",

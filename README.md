@@ -11,6 +11,7 @@ TTS = text to speech. S2S = speech to speech.
 | [Nemotron VoiceChat](docs/models/conversation/nemotron.md) | ☐ | ☑ | ☑ | ☑ | ☐ | ☐ | ☐ |
 | [Sesame CSM-1B](docs/models/synthesis/sesame.md) | ☑ | ☐ | ☐ | ☑ | ☑ | ☐ | ☐ |
 | [Breeze TTS](docs/models/synthesis/breeze.md) | ☑ | ☐ | ☐ | ☑ | ☑ | ☑ | ☐ |
+| [Caramel 2](docs/models/synthesis/caramel.md) | ☑ | ☐ | ☐ | ☑ | ☐ | ☑ | ☑ |
 | [Fish Audio Drama 3](docs/models/synthesis/drama.md) | ☑ | ☐ | ☐ | ☑ | ☑ | ☑ | ☐ |
 | [Maya 2 Native](docs/models/synthesis/maya.md) | ☑ | ☐ | ☐ | ☑ | ☑ | ☐ | ☑ |
 | [Audio8 Realistic 0.6B](docs/models/synthesis/audio8.md) | ☑ | ☐ | ☐ | ☐ | ☑ | ☐ | ☐ |
@@ -62,6 +63,7 @@ Coding agents start at [the documentation index](docs/README.md).
 | [Nemotron VoiceChat](docs/models/conversation/nemotron.md) | [OpenMDW 1.1](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B#licenseterms-of-use) |
 | [Sesame CSM-1B](docs/models/synthesis/sesame.md) | [Apache-2.0](https://huggingface.co/sesame/csm-1b) |
 | [Breeze TTS](docs/models/synthesis/breeze.md) | [BreezeBlue Research and Non-Commercial](https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE) |
+| [Caramel 2](docs/models/synthesis/caramel.md) | [Apache-2.0](https://huggingface.co/naklecha/caramel-2/blob/c9d3330b16626cbbf49339387c67386326aed792/LICENSE) |
 | [Fish Audio Drama 3](docs/models/synthesis/drama.md) | [Fish Audio Community](https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE) |
 | [Maya 2 Native](docs/models/synthesis/maya.md) | [Apache-2.0](https://huggingface.co/maya-research/maya2-native#license) |
 | [Audio8 Realistic 0.6B](docs/models/synthesis/audio8.md) | [Apache-2.0](https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b) |

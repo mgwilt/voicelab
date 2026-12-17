@@ -39,6 +39,10 @@ export function decodeCatalog(value: unknown): readonly Model[] {
         row["endpoint"] === "/api/breeze/session" && row["output_sample_rate"] === 24000) {
       return { ...base, id, kind: "synthesis", endpoint: "/api/breeze/session", outputSampleRate: 24000 };
     }
+    if (id === "caramel" && row["kind"] === "synthesis" &&
+        row["endpoint"] === "/api/caramel/session" && row["output_sample_rate"] === 48000) {
+      return { ...base, id, kind: "synthesis", endpoint: "/api/caramel/session", outputSampleRate: 48000 };
+    }
     if (id === "phonon" && row["kind"] === "synthesis" &&
         row["endpoint"] === "/api/phonon/session" && row["output_sample_rate"] === 24000) {
       return { ...base, id, kind: "synthesis", endpoint: "/api/phonon/session", outputSampleRate: 24000 };

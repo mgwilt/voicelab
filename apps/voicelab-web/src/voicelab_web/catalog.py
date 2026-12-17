@@ -6,6 +6,7 @@ import sys
 from voicelab_web.catalog_types import (
     Audio8Info,
     BreezeInfo,
+    CaramelInfo,
     DramaInfo,
     KittenInfo,
     KokoroInfo,
@@ -47,6 +48,13 @@ def models(config: ServerConfig) -> tuple[ModelInfoUnion, ...]:
             backend="MLX",
             available=apple,
             reason=None if apple else "This backend requires Apple Silicon and MLX.",
+        ),
+        CaramelInfo(
+            label="Caramel 2",
+            description="Two English voices, six tones, and timed pause hints.",
+            backend="MLX",
+            available=apple,
+            reason=None if apple else "This runtime requires Apple Silicon and MLX.",
         ),
         PhononInfo(
             label="Phonon 31M",
